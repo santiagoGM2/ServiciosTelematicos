@@ -1,0 +1,24 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+ 
+Vagrant.configure("2") do |config|
+ 
+        config.vm.define :servidor do |servidor|
+                servidor.vm.box = "bento/ubuntu-22.04"
+                servidor.vm.network :private_network, ip: "192.168.50.3"
+		servidor.vm.network "forwarded_port", guest: 21, host: 2121
+                servidor.vm.hostname = "servidor"
+                servidor.vm.network "forwarded_port", guest: 21, host: 2121
+                servidor.vm.network "forwarded_port", guest: 21100, host: 21100
+                servidor.vm.network "forwarded_port", guest: 21101, host: 21101
+                servidor.vm.network "forwarded_port", guest: 21102, host: 21102
+                servidor.vm.network "forwarded_port", guest: 21103, host: 21103
+                servidor.vm.network "forwarded_port", guest: 21104, host: 21104
+                servidor.vm.network "forwarded_port", guest: 21105, host: 21105
+        end
+        config.vm.define :cliente do |cliente|
+                cliente.vm.box = "bento/ubuntu-22.04"
+                cliente.vm.network :private_network, ip: "192.168.50.2"
+                cliente.vm.hostname = "cliente"
+        end
+end
